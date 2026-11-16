@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nexus CRM — Project Presentation</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background: #11101a;
+        color: #f7f5ff;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px; }
+      .deck { width: min(100%, 1024px); }
+      .slide {
+        display: none;
+        min-height: min(68vh, 590px);
+        padding: clamp(30px, 7vw, 78px);
+        border: 1px solid #302d42;
+        border-radius: 24px;
+        background: radial-gradient(ellipse at 92% 8%, #302658 0, transparent 34%), #191823;
+        box-shadow: 0 30px 90px #07060c88;
+      }
+      .slide.active { display: flex; flex-direction: column; justify-content: center; animation: enter .28s ease-out; }
+      .eyebrow { color: #b3a5ff; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+      h1, h2 { max-width: 760px; margin: 18px 0; font-size: clamp(38px, 7vw, 72px); letter-spacing: -.055em; line-height: 1.02; }
+      h2 { font-size: clamp(32px, 5vw, 52px); }
+      p, li { color: #c1bdce; font-size: clamp(16px, 2vw, 20px); line-height: 1.65; }
+      .lead { max-width: 650px; }
+      .accent { color: #b3a5ff; }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+      .tile { border: 1px solid #39364a; border-radius: 14px; padding: 18px; background: #211f2b; }
+      .tile strong { display: block; margin-bottom: 7px; color: #fff; font-size: 17px; }
+      .tile p { margin: 0; font-size: 15px; }
+      ul { padding-left: 1.2em; }
+      li { padding: 3px 0; }
+      .footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 4px 0; color: #a7a3b6; font-size: 13px; }
+      .controls { display: flex; align-items: center; gap: 9px; }
+      button { border: 1px solid #48445d; border-radius: 9px; padding: 9px 13px; background: #211f2b; color: #f7f5ff; cursor: pointer; }
+      button:hover { border-color: #9e8aff; }
+      button:focus-visible { outline: 2px solid #b3a5ff; outline-offset: 3px; }
+      @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @media (max-width: 600px) {
+        body { padding: 14px; }
+        .slide { min-height: 72vh; border-radius: 16px; }
+        .grid { grid-template-columns: 1fr; }
+        .footer { align-items: flex-start; }
+      }
+      @media print {
+        :root { color-scheme: light; background: white; color: #171522; }
+        body { display: block; padding: 0; }
+        .deck { width: 100%; }
+        .slide, .slide.active { display: flex !important; min-height: 100vh; page-break-after: always; border: 0; border-radius: 0; box-shadow: none; background: white; color: #171522; }
+        .tile { background: #f5f3fa; border-color: #dedbe8; }
+        .tile strong { color: #171522; }
+        p, li { color: #454253; }
+        .footer { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck" aria-label="Nexus CRM presentation">
+      <section class="slide active" aria-label="Slide 1 of 5">
+        <span class="eyebrow">CRM Dashboard · Frontend Project</span>
+        <h1>Nexus<span class="accent">CRM</span></h1>
+        <p class="lead">A responsive customer relationship workspace designed to make customers, deals, and team tasks easy to understand and act on.</p>
+        <p>Next.js App Router · TypeScript · Tailwind CSS · Local mock data</p>
+      </section>
+      <section class="slide" aria-label="Slide 2 of 5">
+        <span class="eyebrow">01 · Design direction</span>
+        <h2>One clear view of the work that matters.</h2>
+        <div class="grid">
+          <div class="tile"><strong>Useful at a glance</strong><p>Revenue, active deals, tasks, and recent activity are brought together on the dashboard.</p></div>
+          <div class="tile"><strong>Consistent across screens</strong><p>Shared typography, spacing, color, badges, cards, and navigation create a coherent workspace.</p></div>
+          <div class="tile"><strong>Responsive by design</strong><p>Navigation, data tables, and layouts adapt to smaller screens without changing the product flow.</p></div>
+          <div class="tile"><strong>Flexible workspace</strong><p>Light and dark themes plus manager and employee demo roles support different ways of working.</p></div>
+        </div>
+      </section>
+      <section class="slide" aria-label="Slide 3 of 5">
+        <span class="eyebrow">02 · Product areas</span>
+        <h2>From first contact to closed deal.</h2>
+        <ul>
+          <li><strong>Dashboard:</strong> summary cards, revenue chart, activities, tasks, and pipeline snapshot.</li>
+          <li><strong>Customers:</strong> searchable, filterable, sortable, paginated directory and dynamic detail pages.</li>
+          <li><strong>Deals:</strong> six-stage sales pipeline with values, close dates, search, and creation.</li>
+          <li><strong>Tasks:</strong> priorities, status, due dates, completion, and role-based assignment.</li>
+          <li><strong>Settings:</strong> profile summary, notification preferences, and theme controls.</li>
+        </ul>
+      </section>
+      <section class="slide" aria-label="Slide 4 of 5">
+        <span class="eyebrow">03 · Component architecture</span>
+        <h2>Small pieces, composed into pages.</h2>
+        <div class="grid">
+          <div class="tile"><strong>App Router</strong><p><code>app/</code> owns routes and layouts, including <code>/customers/[id]</code>.</p></div>
+          <div class="tile"><strong>Reusable UI</strong><p><code>components/ui.tsx</code> provides inputs, buttons, tables, badges, cards, modals, and list helpers.</p></div>
+          <div class="tile"><strong>Shared workspace state</strong><p>Providers coordinate demo session, tasks, and theme across the app.</p></div>
+          <div class="tile"><strong>Mock data</strong><p><code>data/mock-data.ts</code> seeds customer, deal, task, and activity views; new records persist in local storage.</p></div>
+        </div>
+      </section>
+      <section class="slide" aria-label="Slide 5 of 5">
+        <span class="eyebrow">04 · Demo & next steps</span>
+        <h2>Designed to feel real. Clearly a prototype.</h2>
+        <p class="lead">Try the demo login, switch workspace roles, search with <kbd>Ctrl</kbd> + <kbd>K</kbd>, create sample records, and change the theme.</p>
+        <p>Authentication and data are client-side only. A production release would connect a secure identity provider and persistent backend, then publish through Vercel.</p>
+      </section>
+      <div class="footer">
+        <span>Nexus CRM · Project presentation</span>
+        <div class="controls">
+          <button type="button" id="previous" aria-label="Previous slide">←</button>
+          <span id="counter" aria-live="polite">1 / 5</span>
+          <button type="button" id="next" aria-label="Next slide">→</button>
+          <button type="button" onclick="window.print()">Print</button>
+        </div>
+      </div>
+    </main>
+    <script>
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.querySelector("#counter");
+      let current = 0;
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, position) => {
+          slide.classList.toggle("active", position === current);
+          slide.setAttribute("aria-hidden", position === current ? "false" : "true");
+        });
+        counter.textContent = `${current + 1} / ${slides.length}`;
+      }
+      document.querySelector("#previous").addEventListener("click", () => showSlide(current - 1));
+      document.querySelector("#next").addEventListener("click", () => showSlide(current + 1));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === " ") showSlide(current + 1);
+        if (event.key === "ArrowLeft") showSlide(current - 1);
+      });
+      showSlide(0);
+    </script>
+  </body>
+</html>
